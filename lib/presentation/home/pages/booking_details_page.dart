@@ -589,7 +589,7 @@ class _BookingDetailsPageState extends State<BookingDetailsPage>
                                                       fontFamily: 'Poppins',
                                                       fontSize: 12,
                                                       fontWeight:
-                                                          FontWeight.w600,
+                                                          FontWeight.w500,
                                                       color:
                                                           AppColors.actionMuted,
                                                     ),
@@ -749,10 +749,10 @@ class _BookingDetailsPageState extends State<BookingDetailsPage>
                               clipBehavior: Clip.antiAlias,
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(
-                                  48,
-                                  24,
-                                  48,
-                                  24,
+                                  12,
+                                  12,
+                                  12,
+                                  12,
                                 ),
                                 child: LayoutBuilder(
                                   builder: (context, constraints) {
