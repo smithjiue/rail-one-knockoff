@@ -329,8 +329,8 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Poppins',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
                           color:
                               _bookingLocation ==
                                   _BookingLocation.outsideStation
@@ -381,8 +381,8 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Poppins',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
                           color: _bookingLocation == _BookingLocation.atStation
                               ? Colors.white
                               : AppColors.authHint,
@@ -530,7 +530,7 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                                               style: TextStyle(
                                                 fontFamily: 'Poppins',
                                                 fontSize: 14,
-                                                fontWeight: FontWeight.w600,
+                                                fontWeight: FontWeight.w500,
                                                 color:
                                                     _ticketType ==
                                                         _TicketType.normal
@@ -566,7 +566,7 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                                               style: TextStyle(
                                                 fontFamily: 'Poppins',
                                                 fontSize: 14,
-                                                fontWeight: FontWeight.w600,
+                                                fontWeight: FontWeight.w500,
                                                 color:
                                                     _ticketType ==
                                                         _TicketType.season
@@ -662,14 +662,14 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                                   borderRadius: BorderRadius.circular(24),
                                   child: Container(
                                     width: double.infinity,
-                                    padding: EdgeInsets.symmetric(vertical: 14),
+                                    padding: EdgeInsets.symmetric(vertical: 12),
                                     alignment: Alignment.center,
                                     child: Text(
                                       'Proceed To Book',
                                       style: TextStyle(
                                         fontFamily: 'Poppins',
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
                                         color: Colors.white,
                                       ),
                                     ),
@@ -683,7 +683,7 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                                   borderRadius: BorderRadius.circular(24),
                                   side: BorderSide(
                                     color: AppColors.primary,
-                                    width: 1.5,
+                                    width: 1,
                                   ),
                                 ),
                                 child: InkWell(
@@ -691,14 +691,14 @@ class _UnreservedETicketPageState extends State<UnreservedETicketPage> {
                                   borderRadius: BorderRadius.circular(24),
                                   child: Container(
                                     width: double.infinity,
-                                    padding: EdgeInsets.symmetric(vertical: 14),
+                                    padding: EdgeInsets.symmetric(vertical: 12),
                                     alignment: Alignment.center,
                                     child: Text(
                                       'Check Upcoming Trains',
                                       style: TextStyle(
                                         fontFamily: 'Poppins',
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColors.primary,
                                       ),
                                     ),

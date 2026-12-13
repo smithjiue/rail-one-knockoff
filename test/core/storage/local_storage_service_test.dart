@@ -60,6 +60,7 @@ void main() {
         email: 'smith@example.com',
         userId: 'smith_j',
         password: 'secret12',
+        dateOfBirth: DateTime(2000, 1, 15),
       );
 
       expect(await storage.isLoggedIn(), isTrue);

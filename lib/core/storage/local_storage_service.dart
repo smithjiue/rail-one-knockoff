@@ -83,6 +83,7 @@ class LocalStorageService {
     required String email,
     required String userId,
     required String password,
+    required DateTime dateOfBirth,
   }) async {
     final updatedAt = DateTime.now().toUtc().toIso8601String();
 
@@ -102,6 +103,10 @@ class LocalStorageService {
       _prefs.setString(PrefsKeys.registeredMobile, mobile),
       _prefs.setString(PrefsKeys.registeredEmail, email),
       _prefs.setString(PrefsKeys.registeredUserId, userId),
+      _prefs.setString(
+        PrefsKeys.registeredDob,
+        dateOfBirth.toIso8601String(),
+      ),
       _securePrefs.write(SecureKeys.userId, userId),
       _securePrefs.write(SecureKeys.password, password),
       saveAuthSession(
@@ -125,6 +130,12 @@ class LocalStorageService {
 
   Future<String?> getRegisteredEmail() =>
       _prefs.getString(PrefsKeys.registeredEmail);
+
+  Future<DateTime?> getRegisteredDateOfBirth() async {
+    final raw = await _prefs.getString(PrefsKeys.registeredDob);
+    if (raw == null || raw.isEmpty) return null;
+    return DateTime.tryParse(raw);
+  }
 
   Future<double> getRWalletBalance() async =>
       (await _prefs.getDouble(PrefsKeys.rWalletBalance)) ?? 0;
@@ -345,6 +356,7 @@ class LocalStorageService {
       _prefs.remove(PrefsKeys.registeredMobile),
       _prefs.remove(PrefsKeys.registeredEmail),
       _prefs.remove(PrefsKeys.registeredUserId),
+      _prefs.remove(PrefsKeys.registeredDob),
       _database.clearBox(HiveBoxes.user),
       _database.clearBox(HiveBoxes.cache),
     ]);

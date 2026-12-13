@@ -15,6 +15,8 @@ class AuthTextField extends StatelessWidget {
     this.prefix,
     this.prefixIconColor = AppColors.authFieldIcon,
     this.hasError = false,
+    this.readOnly = false,
+    this.onTap,
   });
 
   static const _fieldHeight = 44.0;
@@ -29,6 +31,8 @@ class AuthTextField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final Widget? prefix;
   final bool hasError;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   static Widget visibilityToggle({
     required bool obscured,
@@ -82,6 +86,8 @@ class AuthTextField extends StatelessWidget {
               controller: controller,
               keyboardType: keyboardType,
               obscureText: obscureText,
+              readOnly: readOnly,
+              onTap: onTap,
               inputFormatters: inputFormatters,
               textAlignVertical: TextAlignVertical.center,
               style: const TextStyle(

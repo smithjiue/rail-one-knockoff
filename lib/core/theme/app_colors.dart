@@ -37,4 +37,14 @@ abstract final class AppColors {
   static const authFieldIcon = Color(0xFF7C7E88);
   static const authError = Color(0xFFE53935);
   static const authDialogBg = Color(0xFFF5F5F5);
+
+  static const upcomingOrange = Color(0xFFE8870B);
+  static const filterUpcomingHighlight = Color(0xFFE9AB6A);
+  static const completedGreen = Color(0xFF2E9E5B);
+  static const upcomingBorder = upcomingOrange;
+  static const ticketBg = Color(0xFFF6F6F6);
+  static const bookingPageBg = Color(0xFFF5F5F5);
+  static const referenceMuted = Color(0xFF6B7280);
+  static const actionMuted = Color(0xFF757575);
+  static const countdownRed = Color(0xFFCC2F27);
 }

@@ -9,7 +9,7 @@ import 'package:rail_one/presentation/auth/widgets/auth_validation_dialog.dart';
 import 'package:rail_one/presentation/auth/widgets/slide_captcha.dart';
 import 'package:rail_one/presentation/home/pages/home_page.dart';
 
-enum _SignUpField { name, mobile, email, userId, password, confirmPassword }
+enum _SignUpField { name, dob, mobile, email, userId, password, confirmPassword }
 
 class CreateAccountPage extends StatefulWidget {
   const CreateAccountPage({super.key});
@@ -20,6 +20,8 @@ class CreateAccountPage extends StatefulWidget {
 
 class _CreateAccountPageState extends State<CreateAccountPage> {
   final _nameController = TextEditingController();
+  final _dobController = TextEditingController();
+  DateTime? _dateOfBirth;
   final _mobileController = TextEditingController();
   final _emailController = TextEditingController();
   final _userIdController = TextEditingController();
@@ -40,6 +42,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
   void initState() {
     super.initState();
     _nameController.addListener(() => _clearFieldError(_SignUpField.name));
+    _dobController.addListener(() => _clearFieldError(_SignUpField.dob));
     _mobileController.addListener(() => _clearFieldError(_SignUpField.mobile));
     _emailController.addListener(() => _clearFieldError(_SignUpField.email));
     _userIdController.addListener(() => _clearFieldError(_SignUpField.userId));
@@ -54,6 +57,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
   @override
   void dispose() {
     _nameController.dispose();
+    _dobController.dispose();
     _mobileController.dispose();
     _emailController.dispose();
     _userIdController.dispose();
@@ -83,6 +87,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
         email: _emailController.text.trim(),
         userId: _userIdController.text.trim(),
         password: _passwordController.text,
+        dateOfBirth: _dateOfBirth!,
       );
     } catch (_) {
       if (!mounted) return;
@@ -104,6 +109,11 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     if (name.isEmpty || !_namePattern.hasMatch(name)) {
       invalid.add(_SignUpField.name);
       message ??= 'Please enter valid name';
+    }
+
+    if (_dateOfBirth == null) {
+      invalid.add(_SignUpField.dob);
+      message ??= 'Please enter date of birth';
     }
 
     final mobile = _mobileController.text.trim();
@@ -141,6 +151,23 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
       invalidFields: invalid,
       message: message ?? 'Please check your details',
     );
+  }
+
+  Future<void> _pickDateOfBirth() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dateOfBirth ?? DateTime(now.year - 18, now.month, now.day),
+      firstDate: DateTime(now.year - 120),
+      lastDate: now,
+      helpText: 'Date of Birth',
+    );
+    if (picked == null) return;
+    setState(() {
+      _dateOfBirth = DateTime(picked.year, picked.month, picked.day);
+      _dobController.text =
+          '${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}';
+    });
   }
 
   Future<void> _onCaptchaMismatch() async {
@@ -192,6 +219,15 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 hint: 'Name*',
                 prefixIcon: Icons.person_rounded,
                 hasError: _invalidFields.contains(_SignUpField.name),
+              ),
+              const SizedBox(height: 12),
+              AuthTextField(
+                controller: _dobController,
+                hint: 'Date of Birth*',
+                prefixIcon: Icons.calendar_month_rounded,
+                readOnly: true,
+                onTap: _pickDateOfBirth,
+                hasError: _invalidFields.contains(_SignUpField.dob),
               ),
               const SizedBox(height: 12),
               _MobileField(
