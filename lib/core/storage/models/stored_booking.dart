@@ -66,6 +66,7 @@ class StoredBooking extends Equatable {
     this.seasonDurationLabel,
     this.seasonEndDate,
     this.discountPercent = 3,
+    required this.aadhaarNumber,
   });
 
   factory StoredBooking.fromJson(Map<String, dynamic> json) {
@@ -98,6 +99,9 @@ class StoredBooking extends Equatable {
           ? null
           : DateTime.parse(json['seasonEndDate'] as String),
       discountPercent: json['discountPercent'] as int? ?? 3,
+      aadhaarNumber:
+          json['aadhaarNumber'] as String? ??
+          _generateAadhaar(json['id'] as String),
     );
   }
 
@@ -143,6 +147,7 @@ class StoredBooking extends Equatable {
       seasonDurationLabel: draft.seasonDurationLabel,
       seasonEndDate: seasonEnd,
       discountPercent: draft.discountPercent,
+      aadhaarNumber: _generateAadhaar(),
     );
   }
 
@@ -172,6 +177,7 @@ class StoredBooking extends Equatable {
   final String? seasonDurationLabel;
   final DateTime? seasonEndDate;
   final int discountPercent;
+  final String aadhaarNumber;
 
   bool get isExpired => DateTime.now().isAfter(expiresAt);
 
@@ -265,10 +271,20 @@ class StoredBooking extends Equatable {
     if (seasonEndDate != null)
       'seasonEndDate': seasonEndDate!.toUtc().toIso8601String(),
     'discountPercent': discountPercent,
+    'aadhaarNumber': aadhaarNumber,
   };
 
   static String _generateId() =>
       DateTime.now().microsecondsSinceEpoch.toRadixString(16);
+
+  static String _generateAadhaar([String? seed]) {
+    final random = seed == null ? Random.secure() : Random(seed.hashCode);
+    final digits = StringBuffer(random.nextInt(8) + 2);
+    for (var i = 0; i < 11; i++) {
+      digits.write(random.nextInt(10));
+    }
+    return digits.toString();
+  }
 
   static String _generateUtsReference() {
     const chars = '0123456789ABCDEF';

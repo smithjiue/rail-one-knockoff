@@ -23,15 +23,6 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
   List<StoredBooking> _bookings = [];
   bool _loading = true;
 
-  static const _upcomingOrange = Color(0xFFE8870B);
-  static const _filterUpcomingHighlight = Color(0xFFE9AB6A);
-  static const _completedGreen = Color(0xFF2E9E5B);
-  static const _upcomingBorder = _upcomingOrange;
-  static const _ticketBg = Color(0xFFF6F6F6);
-  static const _pageBg = Color(0xFFF5F5F5);
-  static const _referenceMuted = Color(0xFF6B7280);
-  static const _actionMuted = Color(0xFF757575);
-
   @override
   void initState() {
     super.initState();
@@ -97,7 +88,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
               child: SizedBox(
                 width: dashWidth,
                 height: 0.5,
-                child: ColoredBox(color: _upcomingBorder),
+                child: ColoredBox(color: AppColors.upcomingBorder),
               ),
             );
           }),
@@ -147,9 +138,9 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
   Widget _bookingCard(StoredBooking booking) {
     final status = _statusFromStored(booking);
     final borderColor = status == _BookingStatus.upcoming
-        ? _upcomingBorder
+        ? AppColors.upcomingBorder
         : status == _BookingStatus.completed
-        ? _completedGreen
+        ? AppColors.completedGreen
         : AppColors.authHint;
 
     const kindBg = Color(0xFFF0EBFF);
@@ -159,7 +150,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Container(
         decoration: BoxDecoration(
-          color: _ticketBg,
+          color: AppColors.ticketBg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: borderColor, width: 1),
         ),
@@ -209,14 +200,14 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                                 const TextSpan(
                                   text: 'UTS: ',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.w400,
-                                    color: _referenceMuted,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.referenceMuted,
                                   ),
                                 ),
                                 TextSpan(
                                   text: booking.utsReference,
                                   style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.heading,
                                   ),
                                 ),
@@ -300,24 +291,24 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                   child: _dashedDivider(),
                 ),
                 Positioned(
-                  left: -9,
+                  left: -16,
                   child: Container(
-                    width: 24,
-                    height: 24,
+                    width: 32,
+                    height: 32,
                     decoration: BoxDecoration(
-                      color: _pageBg,
+                      color: AppColors.bookingPageBg,
                       shape: BoxShape.circle,
                       border: Border.all(color: borderColor, width: 1),
                     ),
                   ),
                 ),
                 Positioned(
-                  right: -9,
+                  right: -16,
                   child: Container(
-                    width: 24,
-                    height: 24,
+                    width: 32,
+                    height: 32,
                     decoration: BoxDecoration(
-                      color: _pageBg,
+                      color: AppColors.bookingPageBg,
                       shape: BoxShape.circle,
                       border: Border.all(color: borderColor, width: 1),
                     ),
@@ -342,9 +333,9 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Poppins',
-                              fontSize: 16,
+                              fontSize: 14,
                               fontWeight: FontWeight.w500,
-                              color: _actionMuted,
+                              color: AppColors.actionMuted,
                             ),
                           ),
                         ),
@@ -368,7 +359,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Poppins',
-                              fontSize: 16,
+                              fontSize: 14,
                               fontWeight: FontWeight.w500,
                               color: AppColors.primary,
                             ),
@@ -426,7 +417,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
             color: AppColors.authFieldIcon,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 2),
         Text(
           value,
           textAlign: alignEnd ? TextAlign.end : TextAlign.start,
@@ -467,12 +458,12 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
       final (title, color, showRefresh) = switch (_filter) {
         _BookingFilter.upcoming => (
           'Upcoming (${items.length})',
-          _upcomingOrange,
+          AppColors.upcomingOrange,
           true,
         ),
         _BookingFilter.completed => (
           'Completed (${items.length})',
-          _completedGreen,
+          AppColors.completedGreen,
           false,
         ),
         _BookingFilter.cancelled => (
@@ -480,7 +471,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
           AppColors.authError,
           false,
         ),
-        _BookingFilter.all => ('', _upcomingOrange, false),
+        _BookingFilter.all => ('', AppColors.upcomingOrange, false),
       };
 
       return ListView(
@@ -508,7 +499,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
         if (upcoming.isNotEmpty) ...[
           _sectionHeader(
             title: 'Upcoming (${upcoming.length})',
-            color: _upcomingOrange,
+            color: AppColors.upcomingOrange,
             showRefresh: true,
           ),
           ...upcoming.map(_bookingCard),
@@ -516,7 +507,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
         if (completed.isNotEmpty) ...[
           _sectionHeader(
             title: 'Completed (${completed.length})',
-            color: _completedGreen,
+            color: AppColors.completedGreen,
           ),
           ...completed.map(_bookingCard),
         ],
@@ -540,10 +531,13 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
     }
     return switch (filter) {
       _BookingFilter.upcoming => (
-        _filterUpcomingHighlight,
-        _filterUpcomingHighlight,
+        AppColors.filterUpcomingHighlight,
+        AppColors.filterUpcomingHighlight,
       ),
-      _BookingFilter.completed => (_completedGreen, _completedGreen),
+      _BookingFilter.completed => (
+        AppColors.completedGreen,
+        AppColors.completedGreen,
+      ),
       _BookingFilter.cancelled => (AppColors.authError, AppColors.authError),
       _BookingFilter.all => (AppColors.primary, AppColors.logoDark),
     };
@@ -632,7 +626,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
         statusBarIconBrightness: Brightness.light,
       ),
       child: Scaffold(
-        backgroundColor: _pageBg,
+        backgroundColor: AppColors.bookingPageBg,
         body: Column(
           children: [
             ColoredBox(
@@ -646,9 +640,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                       Material(
                         color: Colors.transparent,
                         shape: CircleBorder(
-                          side: BorderSide(
-                            color: Colors.white.withValues(alpha: 0.5),
-                          ),
+                          side: BorderSide(color: Colors.white),
                         ),
                         child: InkWell(
                           onTap: () => Navigator.of(context).maybePop(),

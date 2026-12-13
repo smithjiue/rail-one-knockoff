@@ -10,6 +10,7 @@ abstract final class PrefsKeys {
   static const registeredMobile = 'registered_mobile';
   static const registeredEmail = 'registered_email';
   static const registeredUserId = 'registered_user_id';
+  static const registeredDob = 'registered_dob';
   static const rWalletBalance = 'r_wallet_balance';
   static const biometricLoginEnabled = 'biometric_login_enabled';
 }
